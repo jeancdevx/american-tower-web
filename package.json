@@ -62,7 +62,7 @@
       "oxfmt --write"
     ],
     "*.{astro,css,json,md}": [
-      "oxfmt --write"
+      "oxfmt --write --no-error-on-unmatched-pattern"
     ]
   },
   "engines": {
