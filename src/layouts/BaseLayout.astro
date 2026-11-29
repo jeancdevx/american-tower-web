@@ -1,0 +1,70 @@
+---
+import Starfield from '@/components/Starfield/Starfield.astro'
+
+import '@/styles/global.css'
+
+interface Props {
+  title?: string
+  description?: string
+}
+
+const {
+  title = 'Predicción móvil por distrito · American Tower del Perú',
+  description = 'Estima la velocidad de descarga móvil del próximo trimestre y compara el resultado de los cuatro modelos predictivos.'
+} = Astro.props
+---
+
+<!doctype html>
+<html lang='es' class='dark'>
+  <head>
+    <meta charset='UTF-8' />
+    <meta name='viewport' content='width=device-width, initial-scale=1.0' />
+    <meta name='color-scheme' content='dark' />
+    <meta name='theme-color' content='#050508' />
+    <title>{title}</title>
+    <meta name='description' content={description} />
+    <link rel='icon' type='image/svg+xml' href='/favicon.svg' />
+    <link
+      rel='preload'
+      href='/fonts/GeistPixel-Square.woff2'
+      as='font'
+      type='font/woff2'
+      crossorigin
+    />
+    <link
+      rel='preload'
+      href='/fonts/Geist-Variable.woff2'
+      as='font'
+      type='font/woff2'
+      crossorigin
+    />
+    <link
+      rel='preload'
+      href='/fonts/GeistMono-Variable.woff2'
+      as='font'
+      type='font/woff2'
+      crossorigin
+    />
+  </head>
+  <body>
+    <Starfield />
+    <slot />
+
+    <footer class='relative z-10 w-full border-t border-white/10 bg-[#050508]/75'>
+      <div class='mx-auto flex w-full max-w-[760px] flex-wrap items-center justify-between gap-4 px-6 py-10'>
+        <div class='flex flex-col gap-1'>
+          <span class='font-mono-tech text-[11px] text-muted-foreground'>
+            Conectividad móvil distrital
+          </span>
+          <span class='font-pixel text-xl tracking-tight text-white'>
+            American Tower Perú
+          </span>
+        </div>
+
+        <span class='font-mono-tech text-xs text-muted-foreground'>
+          1,890 distritos · Horizonte 2026-T2
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>
