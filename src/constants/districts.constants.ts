@@ -1,6 +1,7 @@
 export interface RawDistrictInput {
   ubigeo: string
   distritoLabel: string
+  provincia: string
   departamento: string
   year_objetivo: number
   quarter: number
@@ -23,157 +24,126 @@ export interface RawDistrictInput {
   en_punto_ciego_osiptel: number
 }
 
-export interface DistrictPreset {
-  id: string
-  name: string
-  region: string
-  data: RawDistrictInput
+export interface PublishedModelScore {
+  pred_descarga_mbps: number | null
+  indice_prioridad: number | null
 }
 
-export const DISTRICT_PRESETS: readonly DistrictPreset[] = [
-  {
-    id: 'pichanaqui',
-    name: 'Pichanaqui',
-    region: 'Junín',
-    data: {
-      ubigeo: '120303',
-      distritoLabel: 'Pichanaqui',
-      departamento: 'JUNIN',
-      year_objetivo: 2026,
-      quarter: 1,
-      vel_t: 23.42,
-      vel_lag1: 24.15,
-      vel_lag2: 22.8,
-      vel_lag4: 20.5,
-      vel_media_4t: 23.1,
-      vel_std_4t: 2.45,
-      vel_mediana_depto_t: 31.8,
-      tests: 288,
-      teselas_observadas_t: 24,
-      historial_observado_4t: 4,
-      sin_lag1: 0,
-      sin_lag2: 0,
-      sin_lag4: 0,
-      poblacion_2020: 93374,
-      superficie_km2: 1496.59,
-      pct_cobertura_4g_imputada: 9.52,
-      en_punto_ciego_osiptel: 0
-    }
-  },
-  {
-    id: 'san_pablo',
-    name: 'San Pablo',
-    region: 'Loreto',
-    data: {
-      ubigeo: '160404',
-      distritoLabel: 'San Pablo',
-      departamento: 'LORETO',
-      year_objetivo: 2026,
-      quarter: 1,
-      vel_t: 14.97,
-      vel_lag1: 16.4,
-      vel_lag2: 15.1,
-      vel_lag4: 13.8,
-      vel_media_4t: 15.35,
-      vel_std_4t: 1.92,
-      vel_mediana_depto_t: 26.61,
-      tests: 26,
-      teselas_observadas_t: 5,
-      historial_observado_4t: 4,
-      sin_lag1: 0,
-      sin_lag2: 0,
-      sin_lag4: 0,
-      poblacion_2020: 16898,
-      superficie_km2: 5045.5,
-      pct_cobertura_4g_imputada: 0.0,
-      en_punto_ciego_osiptel: 1
-    }
-  },
-  {
-    id: 'shamboyacu',
-    name: 'Shamboyacu',
-    region: 'San Martín',
-    data: {
-      ubigeo: '220708',
-      distritoLabel: 'Shamboyacu',
-      departamento: 'SAN MARTIN',
-      year_objetivo: 2026,
-      quarter: 1,
-      vel_t: 4.8,
-      vel_lag1: 11.2,
-      vel_lag2: 13.5,
-      vel_lag4: 12.1,
-      vel_media_4t: 10.4,
-      vel_std_4t: 4.2,
-      vel_mediana_depto_t: 26.6,
-      tests: 11,
-      teselas_observadas_t: 3,
-      historial_observado_4t: 4,
-      sin_lag1: 0,
-      sin_lag2: 0,
-      sin_lag4: 0,
-      poblacion_2020: 19030,
-      superficie_km2: 415.6,
-      pct_cobertura_4g_imputada: 0.0,
-      en_punto_ciego_osiptel: 0
-    }
-  },
-  {
-    id: 'usquil',
-    name: 'Usquil',
-    region: 'La Libertad',
-    data: {
-      ubigeo: '130614',
-      distritoLabel: 'Usquil',
-      departamento: 'LA LIBERTAD',
-      year_objetivo: 2026,
-      quarter: 1,
-      vel_t: 32.66,
-      vel_lag1: 28.9,
-      vel_lag2: 26.4,
-      vel_lag4: 24.2,
-      vel_media_4t: 28.8,
-      vel_std_4t: 3.15,
-      vel_mediana_depto_t: 29.4,
-      tests: 85,
-      teselas_observadas_t: 9,
-      historial_observado_4t: 4,
-      sin_lag1: 0,
-      sin_lag2: 0,
-      sin_lag4: 0,
-      poblacion_2020: 29876,
-      superficie_km2: 445.82,
-      pct_cobertura_4g_imputada: 5.45,
-      en_punto_ciego_osiptel: 0
-    }
-  },
-  {
-    id: 'san_isidro',
-    name: 'San Isidro',
-    region: 'Lima',
-    data: {
-      ubigeo: '150131',
-      distritoLabel: 'San Isidro',
-      departamento: 'LIMA',
-      year_objetivo: 2026,
-      quarter: 1,
-      vel_t: 64.5,
-      vel_lag1: 61.2,
-      vel_lag2: 58.9,
-      vel_lag4: 54.1,
-      vel_media_4t: 60.4,
-      vel_std_4t: 3.4,
-      vel_mediana_depto_t: 46.8,
-      tests: 4250,
-      teselas_observadas_t: 48,
-      historial_observado_4t: 4,
-      sin_lag1: 0,
-      sin_lag2: 0,
-      sin_lag4: 0,
-      poblacion_2020: 60735,
-      superficie_km2: 11.1,
-      pct_cobertura_4g_imputada: 100.0,
-      en_punto_ciego_osiptel: 0
-    }
+export interface DistrictRecord {
+  ubigeo: string
+  distrito: string
+  provincia: string
+  departamento: string
+  has_telemetry: boolean
+  centroid: [number, number] | null
+  vel_t: number | null
+  vel_lag1: number | null
+  vel_lag2: number | null
+  vel_lag4: number | null
+  vel_media_4t: number | null
+  vel_std_4t: number | null
+  vel_ratio_depto_t: number | null
+  tests_t: number
+  teselas_observadas_t: number
+  historial_observado_4t: number
+  poblacion_2020: number
+  superficie_km2: number
+  pct_cobertura_4g: number | null
+  centros_poblados_osiptel: number
+  objetivo_trimestre: number
+  published_predictions: Record<string, PublishedModelScore>
+}
+
+export interface DepartmentSummary {
+  total_districts: number
+  observed_districts: number
+  median_vel_t: number | null
+  total_population: number
+  total_tests: number
+}
+
+export interface DistrictsDatasetResponse {
+  source_quarter: string
+  target_quarter: string
+  total_districts: number
+  observed_districts: number
+  departments: Record<string, DepartmentSummary>
+  districts: DistrictRecord[]
+}
+
+export const EMPTY_DISTRICT_INPUT: RawDistrictInput = {
+  ubigeo: '150101',
+  distritoLabel: 'Cargando distrito...',
+  provincia: 'LIMA',
+  departamento: 'LIMA',
+  year_objetivo: 2026,
+  quarter: 1,
+  vel_t: 30,
+  vel_lag1: 29,
+  vel_lag2: 28,
+  vel_lag4: 26,
+  vel_media_4t: 28.5,
+  vel_std_4t: 2.0,
+  vel_mediana_depto_t: 30,
+  tests: 100,
+  teselas_observadas_t: 10,
+  historial_observado_4t: 4,
+  sin_lag1: 0,
+  sin_lag2: 0,
+  sin_lag4: 0,
+  poblacion_2020: 10000,
+  superficie_km2: 100,
+  pct_cobertura_4g_imputada: 50,
+  en_punto_ciego_osiptel: 0
+}
+
+export function districtRecordToRawInput(
+  district: DistrictRecord,
+  deptMedianVel: number | null
+): RawDistrictInput {
+  const fallbackVel =
+    district.vel_t ?? district.vel_media_4t ?? deptMedianVel ?? 20.0
+  const velT = Math.max(0.5, Number(fallbackVel.toFixed(2)))
+  const velMedDepto =
+    district.vel_t &&
+    district.vel_ratio_depto_t &&
+    district.vel_ratio_depto_t > 0
+      ? Number((district.vel_t / district.vel_ratio_depto_t).toFixed(2))
+      : Number((deptMedianVel ?? velT).toFixed(2))
+
+  return {
+    ubigeo: district.ubigeo,
+    distritoLabel: district.distrito,
+    provincia: district.provincia,
+    departamento: district.departamento,
+    year_objetivo: 2026,
+    quarter: 1,
+    vel_t: velT,
+    vel_lag1: Number((district.vel_lag1 ?? velT).toFixed(2)),
+    vel_lag2: Number(
+      (district.vel_lag2 ?? district.vel_lag1 ?? velT).toFixed(2)
+    ),
+    vel_lag4: Number(
+      (district.vel_lag4 ?? district.vel_media_4t ?? velT).toFixed(2)
+    ),
+    vel_media_4t: Number((district.vel_media_4t ?? velT).toFixed(2)),
+    vel_std_4t: Number((district.vel_std_4t ?? 0).toFixed(2)),
+    vel_mediana_depto_t: Math.max(0.5, velMedDepto),
+    tests: Math.max(1, district.tests_t || 1),
+    teselas_observadas_t: Math.max(1, district.teselas_observadas_t || 1),
+    historial_observado_4t: Math.min(
+      4,
+      Math.max(1, district.historial_observado_4t || 1)
+    ),
+    sin_lag1: district.vel_lag1 === null ? 1 : 0,
+    sin_lag2: district.vel_lag2 === null ? 1 : 0,
+    sin_lag4: district.vel_lag4 === null ? 1 : 0,
+    poblacion_2020: Math.max(0, Math.round(district.poblacion_2020)),
+    superficie_km2: Math.max(0.01, Number(district.superficie_km2.toFixed(2))),
+    pct_cobertura_4g_imputada:
+      district.pct_cobertura_4g !== null
+        ? Number(district.pct_cobertura_4g.toFixed(2))
+        : 0,
+    en_punto_ciego_osiptel: district.pct_cobertura_4g === null ? 1 : 0
   }
-] as const
+}
