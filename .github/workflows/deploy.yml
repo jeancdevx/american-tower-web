@@ -62,4 +62,5 @@ jobs:
             --paths "/*"
 
       - name: Print live URL
-        run: echo "Live URL: ${{ vars.CLOUDFRONT_URL }}" >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          echo "Live URL: ${{ vars.CLOUDFRONT_URL }}" >> "$GITHUB_STEP_SUMMARY"
