@@ -1,0 +1,191 @@
+---
+const keycaps = [
+  {
+    id: 'gbt_regressor',
+    label: 'GBT',
+    slot: 'tl',
+    theme: 'blue',
+    title: 'GBTRegressor',
+    icon: 'M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5'
+  },
+  {
+    id: 'glm_gamma_regressor',
+    label: 'GLM',
+    slot: 'tr',
+    theme: 'emerald',
+    title: 'GLM Gamma',
+    icon: 'M3 17l5-5 4 4 8-9M15 7h5v5'
+  },
+  {
+    id: 'huber_l2_interacciones',
+    label: 'Huber',
+    slot: 'ml',
+    theme: 'violet',
+    title: 'Huber + L2',
+    icon: 'M4 12h16M12 4v16M7 7l10 10'
+  },
+  {
+    id: 'elastic_net_regressor',
+    label: 'Elastic',
+    slot: 'mr',
+    theme: 'pink',
+    title: 'Elastic Net',
+    icon: 'M4 6h16M4 12h10M4 18h14'
+  },
+  {
+    id: 'district',
+    label: 'Perú',
+    slot: 'bl',
+    theme: 'amber',
+    title: '1,890 distritos',
+    icon: 'M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Zm0-8a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z'
+  },
+  {
+    id: 'endpoint',
+    label: 'API',
+    slot: 'br',
+    theme: 'cyan',
+    title: 'Configurar endpoint',
+    icon: 'M4.9 19.1C1 15.2 1 8.8 4.9 4.9m14.2 0c3.9 3.9 3.9 10.3 0 14.2M8.5 15.5a5 5 0 0 1 0-7.1m7 0a5 5 0 0 1 0 7.1M12 12h.01'
+  }
+]
+---
+
+<header class='relative z-10 mx-auto mt-7 flex min-h-[430px] w-full max-w-[1080px] flex-col items-center justify-center px-6 pt-20 pb-14 max-[959px]:mt-4 max-[959px]:min-h-0 max-[959px]:gap-7 max-[959px]:pt-12 max-[959px]:pb-8'>
+  <div
+    id='hero-keycaps'
+    class='pointer-events-none absolute inset-0 z-10 max-[959px]:static max-[959px]:order-2 max-[959px]:flex max-[959px]:flex-wrap max-[959px]:items-center max-[959px]:justify-center max-[959px]:gap-2.5'
+    aria-hidden='true'
+  >
+    {keycaps.map(item => (
+      <button
+        type='button'
+        class={`pixel-keycap keycap-${item.slot} theme-${item.theme}`}
+        data-keycap-id={item.id}
+        data-keycap-label={item.label}
+        title={item.title}
+        aria-label={item.title}
+        tabindex='-1'
+      >
+        <span class='keycap-top'>
+          <svg
+            viewBox='0 0 24 24'
+            fill='none'
+            stroke='currentColor'
+            stroke-width='1.85'
+            stroke-linecap='round'
+            stroke-linejoin='round'
+            class='size-6 text-white/95 max-[959px]:size-4'
+            aria-hidden='true'
+          >
+            <path d={item.icon} />
+          </svg>
+        </span>
+      </button>
+    ))}
+  </div>
+
+  <div class='relative z-20 flex max-w-[650px] flex-col items-center text-center max-[959px]:order-1'>
+    <h1
+      class='mb-5 font-pixel text-[clamp(2.2rem,5.2vw,3.55rem)] leading-[1.07] font-normal tracking-[-0.015em] text-white'
+      style='text-wrap: balance;'
+    >
+      Predicción móvil
+      <br />
+      <span class='hero-gradient'>por distrito</span>
+      <span class='text-white'>.</span>
+    </h1>
+
+    <p class='mb-7 max-w-[46ch] text-[0.98rem] leading-[1.6] text-muted-foreground'>
+      Estima la velocidad de descarga del próximo trimestre y compara el
+      resultado de los cuatro modelos predictivos.
+    </p>
+
+    <div class='font-mono-tech inline-flex flex-wrap items-center justify-center gap-x-5 gap-y-2 py-1 text-xs text-muted-foreground'>
+      <span class='inline-flex items-center gap-2'>
+        <span class='live-dot' aria-hidden='true'></span>
+        <span class='font-pixel text-[1.08rem] text-white tabular-nums'>
+          1,890
+        </span>
+        <span>distritos evaluados</span>
+      </span>
+      <span
+        class='hidden h-3.5 w-px bg-white/15 sm:inline-block'
+        aria-hidden='true'
+      ></span>
+      <span class='inline-flex items-center gap-1.5'>
+        <span class='font-pixel text-[1.08rem] text-white tabular-nums'>4</span>
+        <span>modelos activos</span>
+      </span>
+      <span
+        class='hidden h-3.5 w-px bg-white/15 sm:inline-block'
+        aria-hidden='true'
+      ></span>
+      <span>Horizonte 2026-T2</span>
+    </div>
+  </div>
+</header>
+
+<script>
+  const prefersReduced = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches
+
+  if (!prefersReduced) {
+    let ticking = false
+
+    const syncScroll = () => {
+      ticking = false
+
+      const ratio = Math.min(1, Math.max(0, window.scrollY / 320))
+
+      document.documentElement.style.setProperty(
+        '--hero-scroll',
+        ratio.toFixed(3)
+      )
+    }
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true
+          requestAnimationFrame(syncScroll)
+        }
+      },
+      { passive: true }
+    )
+    syncScroll()
+  }
+
+  document
+    .querySelectorAll<HTMLButtonElement>('[data-keycap-id]')
+    .forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.keycapId || ''
+        const label = btn.dataset.keycapLabel || '✦'
+
+        btn.classList.remove('is-pressed')
+        void btn.offsetWidth
+        btn.classList.add('is-pressed')
+
+        if (!prefersReduced) {
+          const rect = btn.getBoundingClientRect()
+          const spark = document.createElement('span')
+
+          spark.className = 'keycap-spark'
+          spark.textContent = label
+          spark.style.left = `${rect.left + rect.width / 2}px`
+          spark.style.top = `${rect.top}px`
+          document.body.appendChild(spark)
+          spark.addEventListener('animationend', () => spark.remove(), {
+            once: true
+          })
+        }
+
+        window.dispatchEvent(
+          new CustomEvent('at:focus-keycap', { detail: { id } })
+        )
+      })
+    })
+</script>
