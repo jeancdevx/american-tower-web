@@ -6,7 +6,8 @@ import { Button } from '@/components/ui/button'
 
 import type { InferenceResponse } from '@/helpers/inference.helpers'
 
-import { MODEL_MAP, type ModelId } from '@/constants/models.constants'
+import type { ModelId } from '@/constants/models.constants'
+import { MODEL_MAP } from '@/constants/models.constants'
 
 interface ResultsSectionProps {
   response: InferenceResponse
@@ -41,11 +42,13 @@ export default function ResultsSection({
       ? predictions.reduce((acc, item) => acc + item.pred_descarga_mbps, 0) /
         predictions.length
       : 0
+  const validPriorities = predictions
+    .map(item => item.indice_prioridad)
+    .filter((v): v is number => v !== null && Number.isFinite(v))
   const avgPriority =
-    predictions.length > 0
-      ? predictions.reduce((acc, item) => acc + item.indice_prioridad, 0) /
-        predictions.length
-      : 0
+    validPriorities.length > 0
+      ? validPriorities.reduce((acc, v) => acc + v, 0) / validPriorities.length
+      : null
   const velOrigen = predictions[0]?.vel_origen_mbps ?? 0
   const avgDelta = avgPred - velOrigen
   const maxPred = Math.max(
@@ -68,7 +71,7 @@ export default function ResultsSection({
       aria-label='Resultados de predicción'
     >
       <div className='flex items-start gap-4'>
-        <span className='step-index is-active'>03</span>
+        <span className='step-index is-active'>04</span>
         <div className='space-y-1'>
           <h2 className='text-[clamp(1.2rem,3vw,1.45rem)] leading-[1.3] font-semibold tracking-[-0.025em] text-white'>
             Velocidad estimada para el próximo trimestre
@@ -76,12 +79,15 @@ export default function ResultsSection({
           <p className='text-sm text-muted-foreground'>
             {distritoLabel}, {departamento} · Horizonte{' '}
             {predictions[0]?.year_objetivo ?? 2026}-T
-            {predictions[0]?.quarter_objetivo ?? 2}
+            {predictions[0]?.quarter_objetivo ?? 2} ·{' '}
+            <span className='font-mono-tech text-xs text-white/75'>
+              {(response.latencyMs / 1000).toFixed(2)}s
+            </span>
           </p>
         </div>
       </div>
 
-      {/* Individual Model Result Rows (matching landing.png spacing & dither bars) */}
+      {/* Individual Model Result Rows */}
       <div className='flex flex-col gap-3'>
         {predictions.map(pred => {
           const meta = MODEL_MAP[pred.modelo as ModelId]
@@ -127,7 +133,7 @@ export default function ResultsSection({
                       )}
                     </div>
                     <p className='text-xs text-muted-foreground'>
-                      {isSufficient
+                      {isSufficient && pred.indice_prioridad !== null
                         ? `Índice de prioridad: ${pred.indice_prioridad.toFixed(1)} / 100`
                         : 'Muestra insuficiente para índice territorial'}
                     </p>
@@ -173,14 +179,15 @@ export default function ResultsSection({
         })}
       </div>
 
-      {/* Calm Consensus Summary Banner */}
+      {/* Consensus Summary Banner */}
       <div key={response.inference_id} className='results-banner'>
         <div className='results-dither' aria-hidden='true' />
         <div className='flex flex-col items-center justify-between gap-6 px-6 py-7 sm:flex-row sm:px-8'>
           <div className='space-y-1.5 text-center sm:text-left'>
             <p className='font-mono-tech text-xs text-muted-foreground'>
               Promedio entre {predictions.length}{' '}
-              {predictions.length === 1 ? 'modelo' : 'modelos'}
+              {predictions.length === 1 ? 'modelo' : 'modelos'} · ID{' '}
+              {response.inference_id}
             </p>
             <div className='flex flex-wrap items-baseline justify-center gap-2.5 sm:justify-start'>
               <RollingNumber
@@ -197,7 +204,7 @@ export default function ResultsSection({
                 {avgDelta.toFixed(1)} Mbps)
               </span>
             </div>
-            {isSufficient && (
+            {isSufficient && avgPriority !== null && (
               <p className='text-xs text-muted-foreground'>
                 Prioridad territorial promedio:{' '}
                 <span className='font-mono-tech text-white'>
