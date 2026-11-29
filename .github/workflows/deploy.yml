@@ -1,0 +1,62 @@
+name: Deploy Astro to CloudFront
+
+on:
+  push:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: web-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.33.2
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build static site
+        env:
+          PUBLIC_INFERENCE_API_URL: ${{ vars.PUBLIC_INFERENCE_API_URL }}
+        run: pnpm build
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: us-east-1
+
+      - name: Sync hashed assets to S3 (immutable cache)
+        run: |
+          aws s3 sync dist/_astro "s3://${{ vars.WEB_BUCKET }}/_astro" \
+            --delete \
+            --cache-control "public,max-age=31536000,immutable"
+
+      - name: Sync HTML and root files to S3 (no-cache)
+        run: |
+          aws s3 sync dist "s3://${{ vars.WEB_BUCKET }}" \
+            --delete \
+            --exclude "_astro/*" \
+            --cache-control "no-cache,no-store,must-revalidate"
+
+      - name: Invalidate CloudFront cache
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}" \
+            --paths "/*"
