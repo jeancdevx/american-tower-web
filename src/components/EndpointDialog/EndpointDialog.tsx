@@ -18,10 +18,8 @@ import { Switch } from '@/components/ui/switch'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
 import { buildAwsCliCommand } from '@/helpers/features.helpers'
-import {
-  type EndpointConfig,
-  pingInferenceEndpoint
-} from '@/helpers/inference.helpers'
+import type { EndpointConfig } from '@/helpers/inference.helpers'
+import { pingInferenceEndpoint } from '@/helpers/inference.helpers'
 
 interface EndpointDialogProps {
   open: boolean
@@ -69,13 +67,13 @@ export default function EndpointDialog({
     setPinging(true)
     setPingResult(null)
 
-    const res = await pingInferenceEndpoint(config.endpointUrl, config.apiKey)
+    const res = await pingInferenceEndpoint(config.baseUrl, config.apiKey)
 
     setPingResult(res)
     setPinging(false)
 
     if (res.ok) {
-      toast.success('Servicio disponible')
+      toast.success('Servicio SageMaker activo')
     } else {
       toast.error('No se obtuvo respuesta del servicio')
     }
@@ -87,11 +85,11 @@ export default function EndpointDialog({
         <DialogHeader>
           <DialogTitle className='flex items-center gap-2'>
             <Server className='size-4 text-[#a78bfa]' />
-            <span>Conexión del servicio de inferencia</span>
+            <span>Servicio de inferencia en producción</span>
           </DialogTitle>
           <DialogDescription>
-            Configura el endpoint HTTP de inferencia o inspecciona la carga JSON
-            compatible con SageMaker.
+            Las predicciones se ejecutan directamente sobre Amazon SageMaker
+            Serverless con los modelos Spark MLlib entrenados en AWS.
           </DialogDescription>
         </DialogHeader>
 
@@ -103,34 +101,17 @@ export default function EndpointDialog({
           </TabsList>
 
           <TabsContent value='connection' className='space-y-5 pt-3'>
-            <div className='flex items-center justify-between rounded-lg border border-white/10 bg-[#07080d] p-4'>
-              <div className='space-y-1'>
-                <Label className='text-sm text-white'>
-                  Usar endpoint remoto
-                </Label>
-                <p className='text-xs text-muted-foreground'>
-                  Envía las variables por HTTP POST al servicio configurado.
-                </p>
-              </div>
-              <Switch
-                checked={config.mode === 'remote'}
-                onCheckedChange={checked =>
-                  onChange({ ...config, mode: checked ? 'remote' : 'local' })
-                }
-              />
-            </div>
-
             <div className='space-y-4'>
               <div className='space-y-2'>
-                <Label htmlFor='endpoint-url'>URL de inferencia (POST)</Label>
+                <Label htmlFor='endpoint-url'>URL base de producción</Label>
                 <div className='flex gap-2'>
                   <Input
                     id='endpoint-url'
-                    value={config.endpointUrl}
+                    value={config.baseUrl}
                     onChange={e =>
-                      onChange({ ...config, endpointUrl: e.target.value })
+                      onChange({ ...config, baseUrl: e.target.value })
                     }
-                    placeholder='https://api.ejemplo.com/invocations'
+                    placeholder='https://...lambda-url.us-east-1.on.aws'
                     className='h-9'
                   />
                   <Button
@@ -191,10 +172,11 @@ export default function EndpointDialog({
               <div className='flex items-center justify-between rounded-lg border border-white/10 bg-[#07080d] p-3.5'>
                 <div className='space-y-0.5'>
                   <Label className='text-xs text-white'>
-                    Guardar predicciones en destino analítico
+                    Guardar predicciones en zona Gold
                   </Label>
                   <p className='text-[11px] text-muted-foreground'>
-                    Incluye <code>persist_to_gold: true</code> en la solicitud.
+                    Incluye <code>persist_to_gold: true</code> para registrar el
+                    resultado en S3 y QuickSight.
                   </p>
                 </div>
                 <Switch
