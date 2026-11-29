@@ -1,0 +1,11 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+
+import Hero from '@/components/Hero/Hero.astro'
+import InferenceWorkspace from '@/components/InferenceWorkspace'
+---
+
+<BaseLayout>
+  <Hero />
+  <InferenceWorkspace client:load />
+</BaseLayout>
