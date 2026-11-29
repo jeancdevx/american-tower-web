@@ -22,6 +22,7 @@ export const MODEL_FEATURE_SPECS: readonly FeatureSpec[] = [
     description: 'Región del Perú a la que pertenece el distrito.',
     models: [
       'gbt_regressor',
+      'glm_gamma_regressor',
       'huber_l2_interacciones',
       'elastic_net_regressor'
     ],
@@ -36,7 +37,11 @@ export const MODEL_FEATURE_SPECS: readonly FeatureSpec[] = [
     min: 0.01,
     description:
       'Velocidad media de descarga móvil ponderada en el trimestre actual.',
-    models: ['huber_l2_interacciones', 'elastic_net_regressor'],
+    models: [
+      'glm_gamma_regressor',
+      'huber_l2_interacciones',
+      'elastic_net_regressor'
+    ],
     isDerived: false
   },
   {
@@ -66,6 +71,7 @@ export const MODEL_FEATURE_SPECS: readonly FeatureSpec[] = [
       'Velocidad del trimestre inmediatamente anterior en escala log.',
     models: [
       'gbt_regressor',
+      'glm_gamma_regressor',
       'huber_l2_interacciones',
       'elastic_net_regressor'
     ],
@@ -81,6 +87,7 @@ export const MODEL_FEATURE_SPECS: readonly FeatureSpec[] = [
     description: 'Velocidad registrada dos trimestres atrás en escala log.',
     models: [
       'gbt_regressor',
+      'glm_gamma_regressor',
       'huber_l2_interacciones',
       'elastic_net_regressor'
     ],
@@ -96,6 +103,7 @@ export const MODEL_FEATURE_SPECS: readonly FeatureSpec[] = [
     description: 'Referencia interanual de velocidad cuatro trimestres atrás.',
     models: [
       'gbt_regressor',
+      'glm_gamma_regressor',
       'huber_l2_interacciones',
       'elastic_net_regressor'
     ],
@@ -111,20 +119,10 @@ export const MODEL_FEATURE_SPECS: readonly FeatureSpec[] = [
     description: 'Promedio móvil de descarga en los últimos cuatro trimestres.',
     models: [
       'gbt_regressor',
+      'glm_gamma_regressor',
       'huber_l2_interacciones',
       'elastic_net_regressor'
     ],
-    isDerived: true
-  },
-  {
-    key: 'log_media_4t',
-    label: 'Media móvil 4 trimestres (GLM)',
-    type: 'number',
-    step: '0.0001',
-    min: 0,
-    formula: 'ln(1 + media_4t)',
-    description: 'Promedio móvil de cuatro trimestres esperado por GLM Gamma.',
-    models: ['glm_gamma_regressor'],
     isDerived: true
   },
   {
@@ -138,6 +136,7 @@ export const MODEL_FEATURE_SPECS: readonly FeatureSpec[] = [
       'Desviación estándar de la velocidad durante los últimos cuatro trimestres.',
     models: [
       'gbt_regressor',
+      'glm_gamma_regressor',
       'huber_l2_interacciones',
       'elastic_net_regressor'
     ],
@@ -159,7 +158,7 @@ export const MODEL_FEATURE_SPECS: readonly FeatureSpec[] = [
     type: 'number',
     step: '0.0001',
     formula: 'log_vel_t - ln(1 + vel_t-1)',
-    description: 'Cambio logarítmico trimestral requerido por GLM Gamma.',
+    description: 'Cambio logarítmico trimestral utilizado por GLM Gamma.',
     models: ['glm_gamma_regressor'],
     isDerived: true
   },
@@ -185,6 +184,7 @@ export const MODEL_FEATURE_SPECS: readonly FeatureSpec[] = [
     description: 'Cociente entre la velocidad actual y su media reciente.',
     models: [
       'gbt_regressor',
+      'glm_gamma_regressor',
       'huber_l2_interacciones',
       'elastic_net_regressor'
     ],
@@ -201,6 +201,7 @@ export const MODEL_FEATURE_SPECS: readonly FeatureSpec[] = [
       'Desempeño relativo del distrito frente a la mediana de su departamento.',
     models: [
       'gbt_regressor',
+      'glm_gamma_regressor',
       'huber_l2_interacciones',
       'elastic_net_regressor'
     ],
@@ -233,6 +234,7 @@ export const MODEL_FEATURE_SPECS: readonly FeatureSpec[] = [
     description: 'Número de cuadrículas con mediciones dentro del distrito.',
     models: [
       'gbt_regressor',
+      'glm_gamma_regressor',
       'huber_l2_interacciones',
       'elastic_net_regressor'
     ],
@@ -296,7 +298,11 @@ export const MODEL_FEATURE_SPECS: readonly FeatureSpec[] = [
     min: 1,
     max: 4,
     description: 'Cantidad de trimestres con medición válida en el último año.',
-    models: ['huber_l2_interacciones', 'elastic_net_regressor'],
+    models: [
+      'glm_gamma_regressor',
+      'huber_l2_interacciones',
+      'elastic_net_regressor'
+    ],
     isDerived: false
   },
   {
@@ -304,7 +310,11 @@ export const MODEL_FEATURE_SPECS: readonly FeatureSpec[] = [
     label: 'Sin dato en t-1',
     type: 'binary',
     description: 'Indica si faltó medición en el trimestre anterior.',
-    models: ['huber_l2_interacciones', 'elastic_net_regressor'],
+    models: [
+      'glm_gamma_regressor',
+      'huber_l2_interacciones',
+      'elastic_net_regressor'
+    ],
     isDerived: false
   },
   {
@@ -312,7 +322,11 @@ export const MODEL_FEATURE_SPECS: readonly FeatureSpec[] = [
     label: 'Sin dato en t-2',
     type: 'binary',
     description: 'Indica si faltó medición dos trimestres atrás.',
-    models: ['huber_l2_interacciones', 'elastic_net_regressor'],
+    models: [
+      'glm_gamma_regressor',
+      'huber_l2_interacciones',
+      'elastic_net_regressor'
+    ],
     isDerived: false
   },
   {
@@ -320,7 +334,11 @@ export const MODEL_FEATURE_SPECS: readonly FeatureSpec[] = [
     label: 'Sin dato en t-4',
     type: 'binary',
     description: 'Indica si faltó medición un año atrás.',
-    models: ['huber_l2_interacciones', 'elastic_net_regressor'],
+    models: [
+      'glm_gamma_regressor',
+      'huber_l2_interacciones',
+      'elastic_net_regressor'
+    ],
     isDerived: false
   },
   {
