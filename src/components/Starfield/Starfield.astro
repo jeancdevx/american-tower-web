@@ -1,0 +1,44 @@
+---
+const palette = [
+  'rgba(255, 255, 255, 0.85)',
+  'rgba(255, 255, 255, 0.45)',
+  'rgba(167, 139, 250, 0.72)',
+  'rgba(96, 165, 250, 0.72)',
+  'rgba(244, 114, 182, 0.62)',
+  'rgba(52, 211, 153, 0.55)'
+]
+
+let seed = 4219
+
+const nextRand = () => {
+  seed = (seed * 16807) % 2147483647
+
+  return (seed - 1) / 2147483646
+}
+
+const stars = Array.from({ length: 72 }, () => {
+  const size = nextRand() > 0.78 ? 3 : 2
+  const left = (nextRand() * 98 + 1).toFixed(2)
+  const top = (nextRand() * 96 + 2).toFixed(2)
+  const bg = palette[Math.floor(nextRand() * palette.length)]
+  const opacity = (0.24 + nextRand() * 0.74).toFixed(2)
+  const twinkle = nextRand() > 0.72
+  const delay = (nextRand() * 5).toFixed(2)
+  const duration = (3.2 + nextRand() * 3.5).toFixed(2)
+
+  return { size, left, top, bg, opacity, twinkle, delay, duration }
+})
+---
+
+<div class='starfield' aria-hidden='true'>
+  {stars.map(star => (
+    <span
+      class:list={['star-px', star.twinkle && 'is-twinkle']}
+      style={`left:${star.left}%;top:${star.top}%;width:${star.size}px;height:${star.size}px;background:${star.bg};opacity:${star.opacity};${
+        star.twinkle
+          ? `animation-delay:${star.delay}s;animation-duration:${star.duration}s;`
+          : ''
+      }`}
+    />
+  ))}
+</div>
