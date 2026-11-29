@@ -1,7 +1,8 @@
 import { Check } from 'lucide-react'
 import * as React from 'react'
 
-import { MODELS, type ModelId } from '@/constants/models.constants'
+import type { ModelId } from '@/constants/models.constants'
+import { MODELS } from '@/constants/models.constants'
 
 interface ModelSelectorProps {
   selectedModels: readonly ModelId[]
@@ -15,7 +16,7 @@ export default function ModelSelector({
   return (
     <section className='space-y-6'>
       <div className='flex items-start gap-4'>
-        <span className='step-index is-active'>01</span>
+        <span className='step-index is-active'>02</span>
         <h2 className='text-[clamp(1.2rem,3vw,1.45rem)] leading-[1.3] font-semibold tracking-[-0.025em] text-white'>
           ¿Qué modelos deseas comparar?
         </h2>

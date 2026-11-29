@@ -1,6 +1,7 @@
 import { Toaster } from 'sonner'
 
 import EndpointDialog from '@/components/EndpointDialog'
+import PeruMap from '@/components/PeruMap'
 import ResultsSection from '@/components/ResultsSection'
 import { TooltipProvider } from '@/components/ui/tooltip'
 
@@ -11,10 +12,17 @@ import ModelSelector from './ModelSelector'
 
 export default function InferenceWorkspace() {
   const {
+    districts,
+    departments,
+    sourceQuarter,
+    targetQuarter,
+    isLoadingDistricts,
+    districtsError,
+    selectedUbigeo,
+    selectDistrictRecord,
     selectedModels,
     activeTab,
     setActiveTab,
-    activePresetId,
     rawInput,
     autoDerive,
     setAutoDerive,
@@ -30,7 +38,6 @@ export default function InferenceWorkspace() {
     isSufficient,
     visibleFeatures,
     toggleModel,
-    applyPreset,
     updateRawField,
     updateDirectFeature,
     handleReset,
@@ -52,7 +59,20 @@ export default function InferenceWorkspace() {
         }}
       />
 
-      <main className='relative z-10 mx-auto w-full max-w-[760px] space-y-16 px-5 pt-6 pb-28 sm:px-6'>
+      <main className='relative z-10 mx-auto w-full max-w-220 space-y-16 px-5 pt-6 pb-28 sm:px-6'>
+        <PeruMap
+          districts={districts}
+          departments={departments}
+          sourceQuarter={sourceQuarter}
+          targetQuarter={targetQuarter}
+          isLoadingData={isLoadingDistricts}
+          dataError={districtsError}
+          selectedUbigeo={selectedUbigeo}
+          onSelectDistrict={district => selectDistrictRecord(district)}
+          onQuickPredict={handleRunInference}
+          isRunningInference={isRunning}
+        />
+
         <ModelSelector
           selectedModels={selectedModels}
           onToggleModel={toggleModel}
@@ -62,8 +82,6 @@ export default function InferenceWorkspace() {
           selectedModels={selectedModels}
           activeTab={activeTab}
           onTabChange={setActiveTab}
-          activePresetId={activePresetId}
-          onApplyPreset={applyPreset}
           rawInput={rawInput}
           onUpdateRaw={updateRawField}
           autoDerive={autoDerive}

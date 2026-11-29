@@ -2,6 +2,7 @@ import {
   AlertCircle,
   HelpCircle,
   Loader2,
+  MapPin,
   Play,
   RotateCcw,
   Settings2
@@ -37,10 +38,7 @@ import {
 import type { FeatureVector } from '@/helpers/features.helpers'
 
 import { PERU_DEPARTMENTS } from '@/constants/departments.constants'
-import {
-  DISTRICT_PRESETS,
-  type RawDistrictInput
-} from '@/constants/districts.constants'
+import type { RawDistrictInput } from '@/constants/districts.constants'
 import type { FeatureSpec } from '@/constants/features.constants'
 import type { ModelId } from '@/constants/models.constants'
 import { MODELS, MODEL_MAP } from '@/constants/models.constants'
@@ -49,8 +47,6 @@ interface FeatureTableProps {
   selectedModels: readonly ModelId[]
   activeTab: 'all' | ModelId
   onTabChange: (tab: 'all' | ModelId) => void
-  activePresetId: string
-  onApplyPreset: (presetId: string) => void
   rawInput: RawDistrictInput
   onUpdateRaw: <K extends keyof RawDistrictInput>(
     field: K,
@@ -72,8 +68,6 @@ export default function FeatureTable({
   selectedModels,
   activeTab,
   onTabChange,
-  activePresetId,
-  onApplyPreset,
   rawInput,
   onUpdateRaw,
   autoDerive,
@@ -91,13 +85,21 @@ export default function FeatureTable({
     <section id='feature-table-section' className='scroll-mt-10 space-y-6'>
       <div className='flex flex-wrap items-start justify-between gap-4'>
         <div className='flex items-start gap-4'>
-          <span className='step-index is-active'>02</span>
+          <span className='step-index is-active'>03</span>
           <div className='space-y-1'>
             <h2 className='text-[clamp(1.2rem,3vw,1.45rem)] leading-[1.3] font-semibold tracking-[-0.025em] text-white'>
-              Completa las variables del distrito
+              Variables del distrito seleccionado
             </h2>
-            <p className='text-sm text-muted-foreground'>
-              Usa un distrito de ejemplo o ajusta cada valor en la tabla.
+            <p className='flex flex-wrap items-center gap-2 text-sm text-muted-foreground'>
+              <span className='inline-flex items-center gap-1 text-white'>
+                <MapPin className='size-3.5 text-[#a78bfa]' />
+                {rawInput.distritoLabel}
+              </span>
+              <span>·</span>
+              <span>{rawInput.departamento}</span>
+              <span className='font-mono-tech text-xs text-muted-foreground/80'>
+                ({rawInput.ubigeo})
+              </span>
             </p>
           </div>
         </div>
@@ -117,32 +119,7 @@ export default function FeatureTable({
         </div>
       </div>
 
-      {/* Quick District Presets */}
-      <div className='flex flex-wrap items-center gap-2'>
-        {DISTRICT_PRESETS.map(preset => {
-          const active = activePresetId === preset.id
-
-          return (
-            <button
-              key={preset.id}
-              type='button'
-              onClick={() => onApplyPreset(preset.id)}
-              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-[8px] border px-3 py-1.5 text-xs transition-all ${
-                active
-                  ? 'border-[#a78bfa]/70 bg-[#a78bfa]/15 text-white'
-                  : 'border-white/10 bg-[#0b0c12] text-[#c5c9d4] hover:border-white/30 hover:text-white'
-              }`}
-            >
-              <span className='font-medium'>{preset.name}</span>
-              <span className='text-[11px] text-muted-foreground'>
-                {preset.region}
-              </span>
-            </button>
-          )
-        })}
-      </div>
-
-      {/* Base District Measurements (shown cleanly when Auto-derive is active) */}
+      {/* Base District Measurements */}
       {autoDerive && (
         <div className='rounded-[14px] border border-white/10 bg-[#0b0c12] p-5'>
           <div className='grid grid-cols-2 gap-x-4 gap-y-4 sm:grid-cols-3'>
@@ -487,7 +464,7 @@ export default function FeatureTable({
               onClick={onOpenEndpoint}
             >
               <Settings2 className='size-3.5' />
-              Conexión API
+              Endpoint AWS
             </Button>
           </div>
 
@@ -497,17 +474,17 @@ export default function FeatureTable({
             size='lg'
             onClick={onRunInference}
             disabled={isRunning || selectedModels.length === 0}
-            className='min-w-[205px]'
+            className='min-w-[225px]'
           >
             {isRunning ? (
               <>
                 <Loader2 className='size-4 animate-spin' />
-                Calculando...
+                Consultando SageMaker...
               </>
             ) : (
               <>
                 <Play className='size-4 fill-current' />
-                Predecir descarga
+                Predecir en SageMaker
               </>
             )}
           </Button>
