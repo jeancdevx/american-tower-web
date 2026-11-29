@@ -35,7 +35,7 @@ export interface EndpointConfig {
 
 const RAW_BASE_URL =
   import.meta.env.PUBLIC_INFERENCE_API_URL ||
-  'https://am23dy67pxrnnc2zlhsjxwtyoa0lnjad.lambda-url.us-east-1.on.aws'
+  'https://fdjdlqfkyb4f3s5pvqxvkmxtyi0ifqon.lambda-url.us-east-1.on.aws'
 
 export const DEFAULT_API_BASE_URL = RAW_BASE_URL.replace(/\/+$/, '').replace(
   /\/invocations$/,
