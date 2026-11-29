@@ -74,6 +74,7 @@
     "**/node_modules/**",
     "**/.astro/**",
     "img/**",
+    "public/geo/**",
     "docs/**",
     "pnpm-lock.yaml",
     "skills-lock.json",
